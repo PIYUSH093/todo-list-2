@@ -1,0 +1,208 @@
+{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  background: linear-gradient(135deg, #010615, #764ba2);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 70px;
+  color: rgb(168, 45, 45);
+}
+h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  color: #931111;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+p {
+  margin-bottom: 25px;
+  color: #ebe5e5;
+  font-size: 1rem;
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+#todo-input,
+#search-input,
+#status-filter,
+#page-size {
+  padding: 12px 16px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgb(2, 20, 19);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: 0.3s;
+}
+
+/* Main Input Width */
+#todo-input {
+  width: 350px;
+}
+
+/* Search Width */
+#search-input {
+  width: 240px;
+}
+
+/* Placeholder */
+#todo-input::placeholder,
+#search-input::placeholder {
+  color: #f6ebeb;
+}
+
+/* Focus Effect */
+#todo-input:focus,
+#search-input:focus,
+#status-filter:focus,
+#page-size:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+#add-btn,
+.pagination button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  background: #1f1f1f;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover */
+#add-btn:hover,
+.pagination button:hover {
+  background: #8f94fb;
+  transform: translateY(-2px);
+}
+
+/* Disabled Pagination */
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+#todo-list {
+  width: 420px;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+#todo-list li {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+/* Hover */
+#todo-list li:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Last item no border */
+#todo-list li:last-child {
+  border-bottom: none;
+}
+#todo-list input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #32ff7e;
+  cursor: pointer;
+}
+#todo-list span {
+  flex: 1;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Hover Text */
+#todo-list span:hover {
+  color: #daf3f3;
+}
+#todo-list button {
+  background: #ff4b5c;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+
+/* Hover */
+#todo-list button:hover {
+  background: #ff6b81;
+  transform: scale(1.05);
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 25px;
+  color: white;
+  font-size: 1rem;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 500px) {
+  #todo-input,
+  #search-input {
+    width: 100%;
+  }
+
+  #todo-list {
+    width: 95%;
+  }
+
+  .controls,
+  .filters {
+    width: 95%;
+    flex-direction: column;
+  }
+
+  #add-btn,
+  #status-filter,
+  #page-size {
+    width: 100%;
+  }
+}

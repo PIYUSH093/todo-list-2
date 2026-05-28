@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TodoList</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Simple Todo List</h1>
+  <p>Welcome to this todo list. Double click to edit the todo</p>
+
+  <div class="controls">
+    <input type="text" id="todo-input" placeholder="Enter a todo and press Add or Enter" />
+    <button id="add-btn">Add</button>
+  </div>
+
+  <div class="filters">
+    <input type="text" id="search-input" placeholder="Search todo..." />
+    <select id="status-filter">
+      <option value="all">All</option>
+      <option value="active">Active</option>
+      <option value="completed">Completed</option>
+    </select>
+
+    <select id="page-size">
+      <option value="3">3 per page</option>
+      <option value="10" selected>10 per page</option>
+      <option value="10">10 per page</option>
+    </select>
+  </div>
+
+  <ul id="todo-list"></ul>
+
+  <div class="pagination">
+    <button id="prev-page">Prev</button>
+    <span id="page-info"></span>
+    <button id="next-page">Next</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
